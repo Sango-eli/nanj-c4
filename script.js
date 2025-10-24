@@ -100,48 +100,57 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Carousel functionality
-    const carouselTrack = document.querySelector('.carousel-track');
-    const prevButton = document.querySelector('.carousel-button.prev');
-    const nextButton = document.querySelector('.carousel-button.next');
-    const slides = document.querySelectorAll('.carousel-slide');
+    // Initialize carousels
+    function initializeCarousel(containerSelector) {
+        const container = document.querySelector(containerSelector);
+        if (!container) return;
 
-    if (carouselTrack && prevButton && nextButton) {
-        let currentIndex = 0;
-        const slideWidth = 320; // slide width + gap
+        const track = container.querySelector('.carousel-track');
+        const prevButton = container.querySelector('.carousel-button.prev');
+        const nextButton = container.querySelector('.carousel-button.next');
+        const slides = container.querySelectorAll('.carousel-slide, .products');
 
-        function updateButtons() {
-            prevButton.style.opacity = currentIndex === 0 ? '0.5' : '1';
-            nextButton.style.opacity =
-                currentIndex >= slides.length - Math.floor(carouselTrack.clientWidth / slideWidth)
-                    ? '0.5' : '1';
+        if (track && prevButton && nextButton && slides.length) {
+            let currentIndex = 0;
+            const slideWidth = 320; // slide width + gap
+
+            function updateButtons() {
+                prevButton.style.opacity = currentIndex === 0 ? '0.5' : '1';
+                nextButton.style.opacity =
+                    currentIndex >= slides.length - Math.floor(track.clientWidth / slideWidth)
+                        ? '0.5' : '1';
+            }
+
+            prevButton.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    track.scrollTo({
+                        left: currentIndex * slideWidth,
+                        behavior: 'smooth'
+                    });
+                    updateButtons();
+                }
+            });
+
+            nextButton.addEventListener('click', () => {
+                if (currentIndex < slides.length - 1) {
+                    currentIndex++;
+                    track.scrollTo({
+                        left: currentIndex * slideWidth,
+                        behavior: 'smooth'
+                    });
+                    updateButtons();
+                }
+            });
+
+            // Update buttons on resize
+            window.addEventListener('resize', updateButtons);
+            // Initial button state
+            updateButtons();
         }
-
-        prevButton.addEventListener('click', () => {
-            if (currentIndex > 0) {
-                currentIndex--;
-                carouselTrack.scrollTo({
-                    left: currentIndex * slideWidth,
-                    behavior: 'smooth'
-                });
-                updateButtons();
-            }
-        });
-
-        nextButton.addEventListener('click', () => {
-            if (currentIndex < slides.length - 1) {
-                currentIndex++;
-                carouselTrack.scrollTo({
-                    left: currentIndex * slideWidth,
-                    behavior: 'smooth'
-                });
-                updateButtons();
-            }
-        });
-
-        // Update buttons on resize
-        window.addEventListener('resize', updateButtons);
-        // Initial button state
-        updateButtons();
     }
+
+    // Initialize both carousels
+    initializeCarousel('.ads-carousel');
+    initializeCarousel('.main-carousel');
 });
