@@ -112,39 +112,66 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (track && prevButton && nextButton && slides.length) {
             let currentIndex = 0;
-            const slideWidth = 320; // slide width + gap
+
+            function computeMetrics() {
+                const firstRect = slides[0].getBoundingClientRect();
+                const trackStyle = window.getComputedStyle(track);
+                const gap = parseFloat(trackStyle.gap) || 20;
+                const slideWidth = Math.round(firstRect.width + gap);
+                const visible = Math.max(1, Math.floor(track.clientWidth / slideWidth));
+                return { slideWidth, gap, visible };
+            }
 
             function updateButtons() {
+                const { slideWidth, visible } = computeMetrics();
                 prevButton.style.opacity = currentIndex === 0 ? '0.5' : '1';
-                nextButton.style.opacity =
-                    currentIndex >= slides.length - Math.floor(track.clientWidth / slideWidth)
-                        ? '0.5' : '1';
+                nextButton.style.opacity = (currentIndex >= slides.length - visible) ? '0.5' : '1';
+            }
+
+            function scrollToIndex(index) {
+                const target = slides[Math.max(0, Math.min(index, slides.length - 1))];
+                if (!target) return;
+                const left = target.offsetLeft - track.offsetLeft;
+                track.scrollTo({ left, behavior: 'smooth' });
             }
 
             prevButton.addEventListener('click', () => {
                 if (currentIndex > 0) {
                     currentIndex--;
-                    track.scrollTo({
-                        left: currentIndex * slideWidth,
-                        behavior: 'smooth'
-                    });
+                    scrollToIndex(currentIndex);
                     updateButtons();
                 }
             });
 
             nextButton.addEventListener('click', () => {
-                if (currentIndex < slides.length - 1) {
+                const { visible } = computeMetrics();
+                if (currentIndex < slides.length - visible) {
                     currentIndex++;
-                    track.scrollTo({
-                        left: currentIndex * slideWidth,
-                        behavior: 'smooth'
-                    });
+                    scrollToIndex(currentIndex);
                     updateButtons();
                 }
             });
 
             // Update buttons on resize
-            window.addEventListener('resize', updateButtons);
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    updateButtons();
+                }, 120);
+            });
+
+            // When user scrolls (touch), update currentIndex so buttons reflect position
+            let scrollTimer;
+            track.addEventListener('scroll', () => {
+                clearTimeout(scrollTimer);
+                scrollTimer = setTimeout(() => {
+                    const { slideWidth } = computeMetrics();
+                    currentIndex = Math.round(track.scrollLeft / slideWidth);
+                    updateButtons();
+                }, 80);
+            });
+
             // Initial button state
             updateButtons();
         }

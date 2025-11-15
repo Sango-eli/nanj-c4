@@ -197,15 +197,20 @@ button:hover {
     overflow-x: auto;
     scroll-behavior: smooth;
     padding: 10px 0;
-    /* Hide scrollbar for all browsers */
-    -ms-overflow-style: none;
-    scrollbar-color: transparent transparent;
+    /* Hide scrollbar for older browsers */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-color: transparent transparent; /* Firefox */
+    /* enable smooth touch scrolling and snapping on mobile */
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    touch-action: pan-x;
+}
 
-    &::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-        background: transparent;
-    }
+/* Webkit scrollbar hide (Chrome, Safari) */
+.main-carousel .carousel-track::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
 }
 
 .products {
@@ -217,6 +222,8 @@ button:hover {
     text-align: center;
     transition: all 0.3s ease;
     cursor: pointer;
+    /* snap into place when scrolling */
+    scroll-snap-align: start;
 }
 
 .products img {
@@ -512,11 +519,14 @@ header.scrolled {
     scrollbar-color: transparent transparent;
 
     /* Modern browsers */
-    &::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-        background: transparent;
-    }
+    /* hide webkit scrollbar via separate selector below */
+}
+
+/* Webkit scrollbar hide for carousel-track */
+.carousel-track::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    background: transparent;
 }
 
 .carousel-slide {
@@ -763,4 +773,17 @@ header.scrolled {
     .footer-section {
         padding: 0 20px;
     }
+}
+
+/* Extra responsive tweaks for product carousel on small devices */
+@media (max-width: 480px) {
+    .products { flex: 0 0 85%; padding: 18px; border-radius: 10px; }
+    .products img { width: 96px; height: 96px; }
+    .main-carousel { padding: 10px; }
+    .main-carousel .carousel-button { width: 36px; height: 36px; }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .products { flex: 0 0 70%; padding: 22px; }
+    .products img { width: 110px; height: 110px; }
 }
