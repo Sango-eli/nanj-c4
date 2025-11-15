@@ -162,7 +162,7 @@ button:hover {
     margin-top: 50px;
     padding: 20px;
     background: linear-gradient(to bottom, rgba(211, 241, 241, 0.95 0%), rgba(10, 58, 48, 0.95) 100%);
-    color: white;
+    color: rgb(0, 0, 0);
 }
 
 .store {
@@ -175,7 +175,7 @@ button:hover {
 .store h2 {
     font-size: 2.5em;
     margin-bottom: 15px;
-    color: #fff;
+    color: #000000;
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -198,8 +198,10 @@ button:hover {
     scroll-behavior: smooth;
     padding: 10px 0;
     /* Hide scrollbar for older browsers */
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-color: transparent transparent; /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-color: transparent transparent;
+    /* Firefox */
     /* enable smooth touch scrolling and snapping on mobile */
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x mandatory;
@@ -777,13 +779,35 @@ header.scrolled {
 
 /* Extra responsive tweaks for product carousel on small devices */
 @media (max-width: 480px) {
-    .products { flex: 0 0 85%; padding: 18px; border-radius: 10px; }
-    .products img { width: 96px; height: 96px; }
-    .main-carousel { padding: 10px; }
-    .main-carousel .carousel-button { width: 36px; height: 36px; }
+    .products {
+        flex: 0 0 85%;
+        padding: 18px;
+        border-radius: 10px;
+    }
+
+    .products img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .main-carousel {
+        padding: 10px;
+    }
+
+    .main-carousel .carousel-button {
+        width: 36px;
+        height: 36px;
+    }
 }
 
 @media (min-width: 481px) and (max-width: 768px) {
-    .products { flex: 0 0 70%; padding: 22px; }
-    .products img { width: 110px; height: 110px; }
+    .products {
+        flex: 0 0 70%;
+        padding: 22px;
+    }
+
+    .products img {
+        width: 110px;
+        height: 110px;
+    }
 }
